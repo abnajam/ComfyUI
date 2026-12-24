@@ -94,20 +94,20 @@ pip install torch torchvision torchaudio --extra-index-url https://download.pyto
 ### AMD GPUs (Linux)
 
 AMD users can install rocm and pytorch with pip if you don't have it already installed,
-this is the command to install the stable version:
+this is the command to install the stable version: Rocm10.2
 
 ```
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
+pip install torch torchvision torchaudio triton --index-url https://stable.repo.amd.com/rocm/whl_next
 ```
 
-This is the command to install the nightly with ROCm 7.2 which might have some
+This is the command to install the nightly with ROCm10.4  which might have some
 performance improvements:
 
 ```
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/rocm7.2
+pip install --pre torch torchvision torchaudio triton --index-url ttps://nightly.repo.amd.com/rocm/whl_next
 ```
 
-### AMD GPUs (Windows, ROCm 10.0)
+### AMD GPUs (Windows, ROCm 10.2)
 
 Use AMD's [multi-architecture PyTorch packages](https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html).
 The `device-*` extras install your GPU's kernels and the matching ROCm runtime
@@ -128,17 +128,20 @@ reduce download size and disk usage, optionally replace **both** occurrences of
 | RX 7700 XT / 7800 XT | `device-gfx1101` |
 | RX 7600 / XT | `device-gfx1102` |
 | Ryzen AI Max / Max+ (Strix Halo) | `device-gfx1151` |
+| RX 6800 / 6800 XT / 6900 XT / 6950 XT | `device-gfx1030` |
+| RX 6700 / 6700 XT / 6750 XT | `device-gfx1031` |
+| RX 6600 / 6600 XT / 6650 XT | `device-gfx1032` |
 
 **Note:** This table only lists examples. A GPU missing from it may still be supported:
 supported architectures include RDNA 2, RDNA 3, RDNA 3.5, and RDNA 4. Keep `device-all`
 to install kernels for all supported targets. For other models, see AMD's
 [GPU target table](https://github.com/ROCm/TheRock/blob/main/RELEASES.md#gfx-target-lookup-table)
-and [ROCm compatibility matrix](https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html).
+and [ROCm compatibility matrix](https://rocm.docs.amd.com/en/docs-10.2.0/compatibility/compatibility-matrix.html).
 
-**ROCm 10.0.0 with PyTorch 2.13:**
+**ROCm 10.2.0 with PyTorch 2.15:**
 
 ```bat
-pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ "torch[device-all]==2.13.0+rocm10.0.0" "torchvision[device-all]==0.28.0+rocm10.0.0" "torchaudio==2.11.0.2+rocm10.0.0"
+pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ "torch[device-all]==2.15.0+rocm10.2.0" "torchvision[device-all]==0.29.2+rocm10.2.0" "torchaudio==2.11.1+rocm10.2.0"
 ```
 
 ### Intel GPUs (Windows and Linux)
